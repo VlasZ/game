@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var prompt: Label = $Prompt
+var items = ["Зелье", "Посох", "Еда"]
 var player_in_range := false
 var is_opened := false
 # Called when the node enters the scene tree for the first time.
@@ -16,7 +17,7 @@ func _on_interaction_area_body_entered(body: Node2D) -> void:
 		player_in_range = true
 
 		if is_opened:
-			prompt.text = "Пусто..."
+			into_chest()
 		else:
 			prompt.text = "E — открыть"
 		prompt.show()
@@ -28,9 +29,19 @@ func _on_interaction_area_body_exited(body: Node2D) -> void:
 
 func interact() -> void:
 	if is_opened:
+		if not items.is_empty():
+			items.remove_at(0)
+		into_chest()
 		return
 	is_opened = true
-	prompt.text = "В сундуке ничего \n не оказалось!"
+	into_chest()
 	prompt.show()
 	print("Сундук открыт")
-	
+
+func into_chest() -> void:
+	if items.is_empty():
+		prompt.text = "Внутри пусто"
+	else:
+		prompt.text = "Внутри:\n"
+		for _item in items:
+			prompt.text += _item + ", "
